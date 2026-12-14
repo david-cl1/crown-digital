@@ -290,7 +290,7 @@ async function submitInquiryToGoogleSheet(payload) {
   return {
     ok: true,
     simulated: false,
-    message: 'Thank you! Your project inquiry has been submitted directly to our Google Sheet.'
+    message: 'Thank you! Your project inquiry has been submitted directly to our project directory!.'
   };
 }
 
