@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crown Digital | Web Design &amp; Digital Engineering</title>
+  <meta name="description" content="Crown Digital designs and develops fast, mobile-first websites, e-commerce stores, and custom web apps for businesses ready to scale." />
+  <link rel="icon" type="image/svg+xml" href="crown-digital-icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0F172A',
+            gold: '#D4AF37',
+            cobalt: '#2563EB',
+            alabaster: '#F8FAFC'
+          },
+          fontFamily: {
+            heading: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-alabaster text-obsidian font-sans antialiased selection:bg-gold/30 selection:text-obsidian">
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-alabaster/90 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3 group" aria-label="Crown Digital Home">
+        <img src="crown-digital-icon.svg" alt="Crown Digital Logo" class="w-10 h-10 transition-transform duration-200 group-hover:scale-105" />
+        <span class="font-heading font-extrabold text-xl tracking-tight text-obsidian">
+          Crown <span class="text-gold">Digital</span>
+        </span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+        <a href="#services" class="hover:text-obsidian transition-colors">Services</a>
+        <a href="#process" class="hover:text-obsidian transition-colors">Process</a>
+        <a href="#pricing" class="hover:text-obsidian transition-colors">Pricing</a>
+        <a href="#portfolio" class="hover:text-obsidian transition-colors">Portfolio</a>
+        <a href="#contact" class="hover:text-obsidian transition-colors">Contact</a>
+      </nav>
+
+      <div class="hidden md:flex items-center gap-3">
+        <button type="button" data-open-modal="Growth (Recommended)" class="inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-cobalt hover:bg-blue-700 text-white text-sm font-semibold shadow-sm transition-all cursor-pointer">
+          Book a Discovery Call
+        </button>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" type="button" class="md:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-200/60" aria-label="Toggle Menu">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-alabaster px-4 pt-3 pb-5 space-y-2">
+      <a href="#services" class="mobile-nav-link block px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-100">Services</a>
+      <a href="#process" class="mobile-nav-link block px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-100">Process</a>
+      <a href="#pricing" class="mobile-nav-link block px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-100">Pricing</a>
+      <a href="#portfolio" class="mobile-nav-link block px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-100">Portfolio</a>
+      <a href="#contact" class="mobile-nav-link block px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-100">Contact</a>
+      <div class="pt-2">
+        <button type="button" data-open-modal="Growth (Recommended)" class="w-full py-3 rounded-lg bg-cobalt text-white font-semibold text-sm">
+          Book a Discovery Call
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden bg-obsidian text-white pt-16 pb-20 lg:pt-24 lg:pb-28">
+    <div class="hero-grid-bg absolute inset-0 opacity-20 pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-gold/40 text-gold text-xs font-bold tracking-widest uppercase">
+            <span class="w-2 h-2 rounded-full bg-gold"></span>
+            WEB DESIGN &amp; DIGITAL ENGINEERING
+          </div>
+          <h1 class="font-heading font-extrabold text-4xl sm:text-5xl lg:text-6xl leading-tight tracking-tight">
+            Websites Built to <span class="text-gold">Command Attention</span> and Convert Customers.
+          </h1>
+          <p class="text-slate-300 text-lg sm:text-xl leading-relaxed max-w-2xl">
+            Crown Digital designs and develops fast, mobile-first websites, e-commerce stores, and custom web apps for businesses ready to scale—from growing local brands to international startups.
+          </p>
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#contact" class="px-7 py-3.5 rounded-lg bg-cobalt hover:bg-blue-500 text-white font-semibold text-base shadow-lg shadow-blue-600/25 transition-all">
+              Start Your Project
+            </a>
+            <a href="#pricing" class="px-7 py-3.5 rounded-lg bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-base transition-all">
+              View Packages
+            </a>
+          </div>
+          <div class="pt-6 grid grid-cols-3 gap-6 border-t border-white/10 max-w-lg text-sm">
+            <div>
+              <p class="font-heading font-bold text-2xl text-white">99/100</p>
+              <p class="text-slate-400">Lighthouse Speed</p>
+            </div>
+            <div>
+              <p class="font-heading font-bold text-2xl text-gold">2–3 Wks</p>
+              <p class="text-slate-400">Average Launch</p>
+            </div>
+            <div>
+              <p class="font-heading font-bold text-2xl text-white">100%</p>
+              <p class="text-slate-400">Asset Ownership</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive ROI & Benchmark Simulator Card -->
+        <div class="lg:col-span-5">
+          <div class="bg-slate-900/90 border border-slate-700/80 rounded-2xl p-6 sm:p-8 shadow-2xl">
+            <div class="flex items-center justify-between pb-4 border-b border-slate-800">
+              <div>
+                <span class="text-xs font-semibold uppercase tracking-wider text-gold">Performance Benchmark</span>
+                <h2 class="font-heading font-bold text-lg text-white mt-0.5">Select Your Business Model</h2>
+              </div>
+              <span class="px-2.5 py-1 rounded bg-emerald-500/15 text-emerald-400 text-xs font-semibold">Live Preview</span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 my-5 bg-slate-950 p-1.5 rounded-xl border border-slate-800" role="tablist">
+              <button type="button" class="benchmark-tab active py-2 px-3 rounded-lg text-xs font-semibold transition-all cursor-pointer" data-model="b2b">
+                B2B Service
+              </button>
+              <button type="button" class="benchmark-tab py-2 px-3 rounded-lg text-xs font-semibold transition-all cursor-pointer" data-model="ecom">
+                E-Commerce
+              </button>
+              <button type="button" class="benchmark-tab py-2 px-3 rounded-lg text-xs font-semibold transition-all cursor-pointer" data-model="saas">
+                SaaS / App
+              </button>
+            </div>
+
+            <div id="benchmark-content" class="space-y-4">
+              <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800">
+                <div class="flex justify-between text-sm mb-1.5">
+                  <span class="text-slate-400">Page Load Time</span>
+                  <span id="bench-speed" class="font-semibold text-emerald-400">0.8s (Top 2%)</span>
+                </div>
+                <div class="w-full bg-slate-800 rounded-full h-2">
+                  <div id="bench-speed-bar" class="bg-emerald-400 h-2 rounded-full transition-all duration-300" style="width: 96%"></div>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800">
+                <div class="flex justify-between text-sm mb-1.5">
+                  <span class="text-slate-400">Conversion Lift</span>
+                  <span id="bench-conv" class="font-semibold text-gold">+42% Qualified Leads</span>
+                </div>
+                <div class="w-full bg-slate-800 rounded-full h-2">
+                  <div id="bench-conv-bar" class="bg-gold h-2 rounded-full transition-all duration-300" style="width: 84%"></div>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800">
+                <p class="text-xs text-slate-400 uppercase tracking-wider mb-1">Recommended Stack &amp; Integrations</p>
+                <p id="bench-stack" class="text-sm text-slate-200 font-medium">Custom UI + Headless CMS + Automated Calendar Booking &amp; CRM Sync</p>
+              </div>
+            </div>
+
+            <button type="button" id="bench-cta" data-open-modal="Growth (Recommended)" class="mt-6 w-full py-3 rounded-xl bg-gold hover:bg-amber-400 text-obsidian font-bold text-sm transition-colors cursor-pointer">
+              Scope This Build &rarr;
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Value Proposition / Why Crown Digital -->
+  <section class="py-20 bg-white border-b border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <span class="text-xs font-bold uppercase tracking-widest text-cobalt">Why Crown Digital</span>
+        <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-obsidian mt-2">
+          Strategy, Design, and Code Aligned Around Growth.
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8 mt-12">
+        <div class="p-7 rounded-2xl bg-alabaster border border-slate-200/90 hover:border-gold/70 transition-colors">
+          <div class="w-12 h-12 rounded-xl bg-obsidian text-gold flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+            </svg>
+          </div>
+          <h3 class="font-heading font-bold text-xl text-obsidian">Conversion-First Design</h3>
+          <p class="text-slate-600 mt-3 leading-relaxed">
+            Every layout is structured to guide visitors smoothly from first impression to inquiry, booking, or checkout.
+          </p>
+        </div>
+
+        <div class="p-7 rounded-2xl bg-alabaster border border-slate-200/90 hover:border-gold/70 transition-colors">
+          <div class="w-12 h-12 rounded-xl bg-obsidian text-gold flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </div>
+          <h3 class="font-heading font-bold text-xl text-obsidian">Built for Speed &amp; Search</h3>
+          <p class="text-slate-600 mt-3 leading-relaxed">
+            Clean code, fast load times, mobile responsiveness, and technical SEO foundations come standard.
+          </p>
+        </div>
+
+        <div class="p-7 rounded-2xl bg-alabaster border border-slate-200/90 hover:border-gold/70 transition-colors">
+          <div class="w-12 h-12 rounded-xl bg-obsidian text-gold flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+            </svg>
+          </div>
+          <h3 class="font-heading font-bold text-xl text-obsidian">Payments &amp; Workflows Ready</h3>
+          <p class="text-slate-600 mt-3 leading-relaxed">
+            Seamless integration with modern checkout flows, CRMs, booking tools, and Stripe, PayPal, or SEPA payment gateways.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Services -->
+  <section id="services" class="py-20 bg-alabaster">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-cobalt">Capabilities</span>
+          <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-obsidian mt-2">What We Build</h2>
+        </div>
+        <p class="text-slate-600 max-w-md">
+          End-to-end engineering tailored to companies across North America, Europe, and global remote markets.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6 mt-12">
+        <div class="p-8 rounded-2xl bg-white border border-slate-200 shadow-sm flex gap-5">
+          <span class="font-heading font-extrabold text-2xl text-gold">01</span>
+          <div>
+            <h3 class="font-heading font-bold text-xl text-obsidian">High-Converting Business Websites</h3>
+            <p class="text-slate-600 mt-2 leading-relaxed">
+              Clear, credible digital flagships that position your brand authority and turn traffic into qualified leads.
+            </p>
+          </div>
+        </div>
+
+        <div class="p-8 rounded-2xl bg-white border border-slate-200 shadow-sm flex gap-5">
+          <span class="font-heading font-extrabold text-2xl text-gold">02</span>
+          <div>
+            <h3 class="font-heading font-bold text-xl text-obsidian">E-Commerce &amp; Online Stores</h3>
+            <p class="text-slate-600 mt-2 leading-relaxed">
+              Intuitive shopping experiences with streamlined product catalogs, cart flows, and reliable Stripe, PayPal, and card payment processing.
+            </p>
+          </div>
+        </div>
+
+        <div class="p-8 rounded-2xl bg-white border border-slate-200 shadow-sm flex gap-5">
+          <span class="font-heading font-extrabold text-2xl text-gold">03</span>
+          <div>
+            <h3 class="font-heading font-bold text-xl text-obsidian">Custom Web Apps &amp; Portals</h3>
+            <p class="text-slate-600 mt-2 leading-relaxed">
+              Tailored web platforms, client portals, and workflow tools engineered around how your business actually operates.
+            </p>
+          </div>
+        </div>
+
+        <div class="p-8 rounded-2xl bg-white border border-slate-200 shadow-sm flex gap-5">
+          <span class="font-heading font-extrabold text-2xl text-gold">04</span>
+          <div>
+            <h3 class="font-heading font-bold text-xl text-obsidian">Monthly Care &amp; Optimization</h3>
+            <p class="text-slate-600 mt-2 leading-relaxed">
+              Ongoing updates, security monitoring, backups, and performance tuning so your site stays fast and protected after launch.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process Section -->
+  <section id="process" class="py-20 bg-obsidian text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <span class="text-xs font-bold uppercase tracking-widest text-gold">Our Workflow</span>
+        <h2 class="font-heading font-extrabold text-3xl sm:text-4xl mt-2">
+          From Idea to Launch in Four Clear Steps
+        </h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
+        <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800">
+          <span class="inline-block px-3 py-1 rounded-md bg-gold/15 text-gold font-heading font-bold text-sm">01</span>
+          <h3 class="font-heading font-bold text-lg mt-4">Discovery &amp; Scope</h3>
+          <p class="text-slate-400 text-sm mt-2 leading-relaxed">
+            We map your goals, audience, and key features so there are zero surprises.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800">
+          <span class="inline-block px-3 py-1 rounded-md bg-gold/15 text-gold font-heading font-bold text-sm">02</span>
+          <h3 class="font-heading font-bold text-lg mt-4">Design &amp; Build</h3>
+          <p class="text-slate-400 text-sm mt-2 leading-relaxed">
+            We craft a responsive interface and develop clean, reliable functionality.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800">
+          <span class="inline-block px-3 py-1 rounded-md bg-gold/15 text-gold font-heading font-bold text-sm">03</span>
+          <h3 class="font-heading font-bold text-lg mt-4">Review &amp; Refine</h3>
+          <p class="text-slate-400 text-sm mt-2 leading-relaxed">
+            You test the build, share feedback, and we polish every detail.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800">
+          <span class="inline-block px-3 py-1 rounded-md bg-gold/15 text-gold font-heading font-bold text-sm">04</span>
+          <h3 class="font-heading font-bold text-lg mt-4">Launch &amp; Handover</h3>
+          <p class="text-slate-400 text-sm mt-2 leading-relaxed">
+            We deploy your site live and walk your team through managing it with confidence.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Section with Currency Switcher (USD / EUR) -->
+  <section id="pricing" class="py-20 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-cobalt">Transparent Packages</span>
+          <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-obsidian mt-2">Investment Options</h2>
+          <p class="text-slate-600 mt-2">50% deposit to reserve your start date; 50% balance upon final approval before launch.</p>
+        </div>
+
+        <!-- Currency Toggle -->
+        <div class="inline-flex items-center bg-alabaster p-1.5 rounded-xl border border-slate-200 self-start" role="group" aria-label="Select Currency">
+          <button type="button" class="currency-btn active px-4 py-2 rounded-lg text-sm font-bold transition-all cursor-pointer" data-currency="USD">
+            USD ($)
+          </button>
+          <button type="button" class="currency-btn px-4 py-2 rounded-lg text-sm font-bold transition-all cursor-pointer" data-currency="EUR">
+            EUR (&euro;)
+          </button>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-3 gap-8 mt-12 items-stretch">
+        <!-- Tier 1: Essential -->
+        <div class="p-8 rounded-2xl bg-alabaster border border-slate-200 flex flex-col justify-between">
+          <div>
+            <h3 class="font-heading font-bold text-xl text-obsidian">Essential</h3>
+            <p class="text-slate-500 text-sm mt-1">Ideal for lean launches and focused landing sites.</p>
+            <div class="my-6">
+              <span id="price-essential" class="font-heading font-extrabold text-4xl text-obsidian">$1,200</span>
+              <span class="text-slate-500 text-sm"> / one-time</span>
+            </div>
+            <ul class="space-y-3 text-sm text-slate-700">
+              <li class="flex items-start gap-2.5"><span class="text-cobalt font-bold">&check;</span> Up to 4 core responsive pages</li>
+              <li class="flex items-start gap-2.5"><span class="text-cobalt font-bold">&check;</span> Lead-capture &amp; contact form setup</li>
+              <li class="flex items-start gap-2.5"><span class="text-cobalt font-bold">&check;</span> Technical on-page SEO &amp; SSL</li>
+              <li class="flex items-start gap-2.5"><span class="text-cobalt font-bold">&check;</span> 1 structured revision round</li>
+            </ul>
+          </div>
+          <button type="button" data-select-package="Essential" class="mt-8 w-full py-3 rounded-xl border-2 border-obsidian text-obsidian hover:bg-obsidian hover:text-white font-bold text-sm transition-colors cursor-pointer">
+            Select Essential
+          </button>
+        </div>
+
+        <!-- Tier 2: Growth (Recommended) -->
+        <div class="p-8 rounded-2xl bg-obsidian text-white border-2 border-gold shadow-xl relative flex flex-col justify-between">
+          <div class="absolute -top-3.5 right-6 px-3 py-1 rounded-full bg-gold text-obsidian text-xs font-extrabold uppercase tracking-wider">
+            Recommended
+          </div>
+          <div>
+            <h3 class="font-heading font-bold text-xl">Growth</h3>
+            <p class="text-slate-400 text-sm mt-1">Complete brand flagship built for inbound conversion.</p>
+            <div class="my-6">
+              <span id="price-growth" class="font-heading font-extrabold text-4xl text-gold">$2,400</span>
+              <span class="text-slate-400 text-sm"> / one-time</span>
+            </div>
+            <ul class="space-y-3 text-sm text-slate-200">
+              <li class="flex items-start gap-2.5"><span class="text-gold font-bold">&check;</span> Up to 8 custom-designed pages</li>
+              <li class="flex items-start gap-2.5"><span class="text-gold font-bold">&check;</span> CMS integration (edit content easily)</li>
+              <li class="flex items-start gap-2.5"><span class="text-gold font-bold">&check;</span> Speed optimization &amp; GDPR compliance</li>
+              <li class="flex items-start gap-2.5"><span class="text-gold font-bold">&check;</span> Booking &amp; CRM workflow integration</li>
+              <li class="flex items-start gap-2.5"><span class="text-gold font-bold">&check;</span> 2 revision rounds + team training</li>
+            </ul>
+          </div>
+          <button type="button" data-select-package="Growth (Recommended)" class="mt-8 w-full py-3.5 rounded-xl bg-cobalt hover:bg-blue-500 text-white font-bold text-sm transition-colors cursor-pointer">
+            Select Growth
+          </button>
+        </div>
+
+        <!-- Tier 3: Pro / E-Commerce -->
+        <div class="p-8 rounded-2xl bg-alabaster border border-slate-200 flex flex-col justify-between">
+          <div>
+            <h3 class="font-heading font-bold text-xl text-obsidian">Pro / E-Commerce</h3>
+            <p class="text-slate-500 text-sm mt-1">Full online stores, portals, and custom web applications.</p>
+            <div class="my-6">
+              <span id="price-pro" class="font-heading font-extrabold text-4xl text-obsidian">$4,200+</span>
+              <span class="text-slate-500 text-sm"> / project</span>
+            </div>
+            <ul class="space-y-3 text-sm text-slate-700">
+              <li class="flex items-start gap-2.5"><span class="text-cobalt font-bold">&check;</span> Everything in Growth package</li>
+              <li class="flex items-start gap-2.5"><span class="text-cobalt font-bold">&check;</span> Full e-commerce or custom app architecture</li>
+              <li class="flex items-start gap-2.5"><span class="text-cobalt font-bold">&check;</span> Stripe, PayPal &amp; global card checkout</li>
+              <li class="flex items-start gap-2.5"><span class="text-cobalt font-bold">&check;</span> Priority engineering support</li>
+            </ul>
+          </div>
+          <button type="button" data-select-package="Pro / E-Commerce" class="mt-8 w-full py-3 rounded-xl border-2 border-obsidian text-obsidian hover:bg-obsidian hover:text-white font-bold text-sm transition-colors cursor-pointer">
+            Select Pro
+          </button>
+        </div>
+      </div>
+
+      <!-- Optional Monthly Care Plan Banner -->
+      <div class="mt-10 p-6 sm:p-8 rounded-2xl bg-alabaster border border-slate-200 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-cobalt">Optional Add-On</span>
+          <h3 class="font-heading font-bold text-lg text-obsidian mt-1">
+            Monthly Care &amp; Optimization Plan &mdash; <span id="price-care" class="text-cobalt">$100/month</span>
+          </h3>
+          <p class="text-slate-600 text-sm mt-1">
+            Includes hosting management, weekly automated backups, security updates, uptime monitoring, and up to 2 hours of content edits.
+          </p>
+        </div>
+        <button type="button" data-select-package="Monthly Care Plan" class="px-5 py-2.5 rounded-lg bg-obsidian text-white text-sm font-semibold hover:bg-slate-800 transition-colors shrink-0 cursor-pointer">
+          Add Care Plan
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio Section -->
+  <section id="portfolio" class="py-20 bg-alabaster">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-cobalt">Selected Work</span>
+          <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-obsidian mt-2">Recent Client Builds</h2>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button type="button" class="filter-btn active px-4 py-1.5 rounded-full text-xs font-bold border border-slate-300 transition-all cursor-pointer" data-filter="all">All</button>
+          <button type="button" class="filter-btn px-4 py-1.5 rounded-full text-xs font-bold border border-slate-300 transition-all cursor-pointer" data-filter="corporate">Corporate</button>
+          <button type="button" class="filter-btn px-4 py-1.5 rounded-full text-xs font-bold border border-slate-300 transition-all cursor-pointer" data-filter="ecommerce">E-Commerce</button>
+          <button type="button" class="filter-btn px-4 py-1.5 rounded-full text-xs font-bold border border-slate-300 transition-all cursor-pointer" data-filter="webapp">Web App</button>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8 mt-12">
+        <article class="portfolio-card rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-sm" data-category="corporate">
+          <div class="h-48 bg-obsidian p-6 flex flex-col justify-between relative overflow-hidden">
+            <span class="text-xs font-bold uppercase tracking-wider text-gold">Corporate &bull; B2B</span>
+            <h3 class="font-heading font-extrabold text-2xl text-white">Vanguard Structural</h3>
+            <p class="text-slate-400 text-xs">Lead-Gen Flagship &amp; Project Showcase</p>
+          </div>
+          <div class="p-6">
+            <p class="text-slate-600 text-sm leading-relaxed">
+              Redesigned corporate web presence with interactive project filtering and automated consultation booking—lifting inbound RFPs by 54%.
+            </p>
+            <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-slate-500">
+              <span>99 Lighthouse Score</span>
+              <span class="text-cobalt">Growth Package</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="portfolio-card rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-sm" data-category="ecommerce">
+          <div class="h-48 bg-slate-900 p-6 flex flex-col justify-between relative overflow-hidden">
+            <span class="text-xs font-bold uppercase tracking-wider text-gold">E-Commerce &bull; Retail</span>
+            <h3 class="font-heading font-extrabold text-2xl text-white">Aether Roasters</h3>
+            <p class="text-slate-400 text-xs">Direct-to-Consumer Subscription Store</p>
+          </div>
+          <div class="p-6">
+            <p class="text-slate-600 text-sm leading-relaxed">
+              High-speed storefront with recurring subscription billing, Stripe &amp; Apple Pay checkout, and real-time inventory syncing.
+            </p>
+            <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-slate-500">
+              <span>+38% Checkout Completion</span>
+              <span class="text-cobalt">Pro / E-Commerce</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="portfolio-card rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-sm" data-category="webapp">
+          <div class="h-48 bg-obsidian p-6 flex flex-col justify-between relative overflow-hidden">
+            <span class="text-xs font-bold uppercase tracking-wider text-gold">Web App &bull; SaaS</span>
+            <h3 class="font-heading font-extrabold text-2xl text-white">MetricFlow Portal</h3>
+            <p class="text-slate-400 text-xs">Client Analytics &amp; Reporting Dashboard</p>
+          </div>
+          <div class="p-6">
+            <p class="text-slate-600 text-sm leading-relaxed">
+              Role-based client portal with automated invoice generation, live KPI charts, and REST API integrations.
+            </p>
+            <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-slate-500">
+              <span>Custom Full-Stack</span>
+              <span class="text-cobalt">Pro / E-Commerce</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final Call to Action & Direct Google Sheet Proposal Form -->
+  <section id="contact" class="py-20 bg-obsidian text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 items-start">
+        <div class="lg:col-span-5 space-y-6">
+          <span class="text-xs font-bold uppercase tracking-widest text-gold">Start a Conversation</span>
+          <h2 class="font-heading font-extrabold text-3xl sm:text-4xl leading-tight">
+            Ready to Upgrade Your Digital Presence?
+          </h2>
+          <p class="text-slate-300 text-lg leading-relaxed">
+            Tell us what you are building and get a clear scope, timeline, and investment plan tailored to your goals.
+          </p>
+          <div class="space-y-3 pt-2 text-sm text-slate-300">
+            <p><strong class="text-white">Response Time:</strong> Within 1 business day</p>
+            <p><strong class="text-white">Direct Email:</strong> hello@crowndigital.studio</p>
+            <p><strong class="text-white">Availability:</strong> Booking new projects for this month</p>
+          </div>
+
+          <div class="pt-4">
+            <a href="https://docs.google.com/spreadsheets/d/1n-vU42P1nfyeXUO-XG2Y4JSfrjv4qALVbu8E1Cejs-0/edit" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/30 text-emerald-300 text-xs font-semibold transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              Open Connected Google Sheet &nearr;
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 bg-white text-obsidian rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <form id="proposal-form" class="space-y-5">
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label for="fullName" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Full Name *</label>
+                <input id="fullName" name="fullName" type="text" required placeholder="Dennis Smith" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:border-cobalt text-sm" />
+              </div>
+              <div>
+                <label for="workEmail" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Work Email *</label>
+                <input id="workEmail" name="workEmail" type="email" required placeholder="dennis.smith@example.com" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:border-cobalt text-sm" />
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label for="companyWebsite" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Company / Current Website</label>
+                <input id="companyWebsite" name="companyWebsite" type="text" placeholder="Smith & Co. (smithco.com)" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:border-cobalt text-sm" />
+              </div>
+              <div>
+                <label for="packageSelect" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Package Tier</label>
+                <select id="packageSelect" name="packageTier" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:border-cobalt text-sm bg-white">
+                  <option value="Essential">Essential ($1,200 / &euro;1,100)</option>
+                  <option value="Growth (Recommended)" selected>Growth — Recommended ($2,400 / &euro;2,200)</option>
+                  <option value="Pro / E-Commerce">Pro / E-Commerce ($4,200+ / &euro;3,800+)</option>
+                  <option value="Monthly Care Plan">Monthly Care Plan ($100 / &euro;90 mo)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="projectBrief" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Project Goals &amp; Timeline *</label>
+              <textarea id="projectBrief" name="projectBrief" rows="4" required placeholder="Tell us about your pages, integrations (Stripe, CMS, booking), and target launch window..." class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:border-cobalt text-sm"></textarea>
+            </div>
+
+            <button id="proposal-submit-btn" type="submit" class="w-full py-4 rounded-xl bg-cobalt hover:bg-blue-700 text-white font-bold text-base shadow-lg shadow-blue-600/20 transition-all cursor-pointer">
+              Request a Proposal
+            </button>
+
+            <div id="form-feedback" class="hidden p-4 rounded-xl text-sm font-medium"></div>
+          </form>
+
+          <!-- Collapsible Google Sheet Webhook Configuration -->
+          <div class="mt-6 pt-5 border-t border-slate-200">
+            <button type="button" id="toggle-sheet-config" class="flex items-center justify-between w-full text-left text-xs font-bold uppercase tracking-wider text-slate-500 hover:text-obsidian cursor-pointer">
+              <span class="flex items-center gap-2">
+                <span id="sheet-status-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+                Google Sheet Connection Settings
+              </span>
+              <span id="sheet-config-arrow">+ Configure</span>
+            </button>
+
+            <div id="sheet-config-panel" class="hidden mt-4 space-y-3 bg-alabaster p-4 rounded-xl border border-slate-200 text-xs text-slate-600">
+              <p>
+                Submissions are formatted for your <strong>Crown Digital - Client Inquiries</strong> Google Sheet. Paste your deployed Google Apps Script Web App URL below to stream live rows automatically:
+              </p>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input id="apps-script-url" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="flex-1 px-3 py-2 rounded-lg border border-slate-300 bg-white text-obsidian focus:outline-none focus:border-cobalt" />
+                <button type="button" id="save-script-url" class="px-4 py-2 rounded-lg bg-obsidian text-white font-semibold hover:bg-slate-800 cursor-pointer">
+                  Save URL
+                </button>
+              </div>
+              <div class="flex items-center justify-between pt-1">
+                <span class="text-slate-500">Need the Apps Script receiver code?</span>
+                <button type="button" id="copy-apps-script" class="text-cobalt font-semibold hover:underline cursor-pointer">
+                  Copy Script Snippet
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-slate-950 text-slate-400 py-10 border-t border-slate-800/80 text-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5">
+        <img src="crown-digital-icon.svg" alt="Crown Digital" class="w-7 h-7" />
+        <span class="font-heading font-bold text-white">Crown Digital</span>
+      </div>
+      <p>&copy; <span id="footer-year"></span> Crown Digital. All rights reserved.</p>
+      <div class="flex items-center gap-5">
+        <a href="#services" class="hover:text-white transition-colors">Services</a>
+        <a href="#pricing" class="hover:text-white transition-colors">Pricing</a>
+        <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Discovery Call Modal -->
+  <div id="discovery-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-obsidian/75 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative">
+      <button type="button" id="close-modal-btn" class="absolute top-5 right-5 text-slate-400 hover:text-obsidian cursor-pointer" aria-label="Close modal">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+      <span class="text-xs font-bold uppercase tracking-widest text-cobalt">Discovery Call</span>
+      <h3 class="font-heading font-extrabold text-2xl text-obsidian mt-1">Scope Your Project</h3>
+      <p class="text-slate-600 text-sm mt-1">Share your details below and your inquiry will be sent directly to our project tracker.</p>
+
+      <form id="modal-proposal-form" class="space-y-4 mt-5">
+        <div>
+          <label for="modalName" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Full Name *</label>
+          <input id="modalName" name="fullName" type="text" required placeholder="Dennis Smith" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-cobalt" />
+        </div>
+        <div>
+          <label for="modalEmail" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Work Email *</label>
+          <input id="modalEmail" name="workEmail" type="email" required placeholder="dennis.smith@example.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-cobalt" />
+        </div>
+        <div>
+          <label for="modalPackage" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Selected Package</label>
+          <select id="modalPackage" name="packageTier" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-cobalt">
+            <option value="Essential">Essential ($1,200 / &euro;1,100)</option>
+            <option value="Growth (Recommended)" selected>Growth — Recommended ($2,400 / &euro;2,200)</option>
+            <option value="Pro / E-Commerce">Pro / E-Commerce ($4,200+ / &euro;3,800+)</option>
+            <option value="Monthly Care Plan">Monthly Care Plan ($100 / &euro;90 mo)</option>
+          </select>
+        </div>
+        <div>
+          <label for="modalBrief" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Brief Summary *</label>
+          <textarea id="modalBrief" name="projectBrief" rows="3" required placeholder="What are we building together?" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-cobalt"></textarea>
+        </div>
+        <button id="modal-submit-btn" type="submit" class="w-full py-3.5 rounded-xl bg-cobalt hover:bg-blue-700 text-white font-bold text-sm transition-colors cursor-pointer">
+          Submit Inquiry
+        </button>
+        <div id="modal-feedback" class="hidden p-3 rounded-xl text-xs font-medium"></div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

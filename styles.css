@@ -1,0 +1,69 @@
+/* Crown Digital Brand System Styles */
+
+:root {
+  --color-obsidian: #0F172A;
+  --color-gold: #D4AF37;
+  --color-cobalt: #2563EB;
+  --color-alabaster: #F8FAFC;
+}
+
+/* Architectural geometric grid background for Hero */
+.hero-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(212, 175, 55, 0.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(212, 175, 55, 0.22) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Interactive Benchmark Tabs */
+.benchmark-tab {
+  color: #94A3B8;
+  background-color: transparent;
+}
+
+.benchmark-tab:hover {
+  color: #FFFFFF;
+}
+
+.benchmark-tab.active {
+  background-color: #2563EB;
+  color: #FFFFFF;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
+}
+
+/* Pricing Currency Toggle Buttons */
+.currency-btn {
+  color: #475569;
+}
+
+.currency-btn.active {
+  background-color: #0F172A;
+  color: #FFFFFF;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.2);
+}
+
+/* Portfolio Filter Pills */
+.filter-btn {
+  background-color: #FFFFFF;
+  color: #334155;
+}
+
+.filter-btn:hover {
+  border-color: #0F172A;
+}
+
+.filter-btn.active {
+  background-color: #0F172A;
+  color: #FFFFFF;
+  border-color: #0F172A;
+}
+
+/* Subtle hover elevation on portfolio cards */
+.portfolio-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.portfolio-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px -10px rgba(15, 23, 42, 0.14);
+}
