@@ -529,15 +529,6 @@
             <p><strong class="text-white">Direct Email:</strong> hello@crowndigital.studio</p>
             <p><strong class="text-white">Availability:</strong> Booking new projects for this month</p>
           </div>
-
-          <div class="pt-4">
-            <a href="https://docs.google.com/spreadsheets/d/1n-vU42P1nfyeXUO-XG2Y4JSfrjv4qALVbu8E1Cejs-0/edit" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/30 text-emerald-300 text-xs font-semibold transition-colors">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
-              </svg>
-              Open Connected Google Sheet &nearr;
-            </a>
-          </div>
         </div>
 
         <div class="lg:col-span-7 bg-white text-obsidian rounded-2xl p-6 sm:p-8 shadow-2xl">
@@ -581,34 +572,7 @@
             <div id="form-feedback" class="hidden p-4 rounded-xl text-sm font-medium"></div>
           </form>
 
-          <!-- Collapsible Google Sheet Webhook Configuration -->
-          <div class="mt-6 pt-5 border-t border-slate-200">
-            <button type="button" id="toggle-sheet-config" class="flex items-center justify-between w-full text-left text-xs font-bold uppercase tracking-wider text-slate-500 hover:text-obsidian cursor-pointer">
-              <span class="flex items-center gap-2">
-                <span id="sheet-status-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
-                Google Sheet Connection Settings
-              </span>
-              <span id="sheet-config-arrow">+ Configure</span>
-            </button>
-
-            <div id="sheet-config-panel" class="hidden mt-4 space-y-3 bg-alabaster p-4 rounded-xl border border-slate-200 text-xs text-slate-600">
-              <p>
-                Submissions are formatted for your <strong>Crown Digital - Client Inquiries</strong> Google Sheet. Paste your deployed Google Apps Script Web App URL below to stream live rows automatically:
-              </p>
-              <div class="flex flex-col sm:flex-row gap-2">
-                <input id="apps-script-url" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="flex-1 px-3 py-2 rounded-lg border border-slate-300 bg-white text-obsidian focus:outline-none focus:border-cobalt" />
-                <button type="button" id="save-script-url" class="px-4 py-2 rounded-lg bg-obsidian text-white font-semibold hover:bg-slate-800 cursor-pointer">
-                  Save URL
-                </button>
-              </div>
-              <div class="flex items-center justify-between pt-1">
-                <span class="text-slate-500">Need the Apps Script receiver code?</span>
-                <button type="button" id="copy-apps-script" class="text-cobalt font-semibold hover:underline cursor-pointer">
-                  Copy Script Snippet
-                </button>
-              </div>
-            </div>
-          </div>
+          
         </div>
       </div>
     </div>
