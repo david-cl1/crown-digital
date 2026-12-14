@@ -315,7 +315,7 @@ function initForms() {
       };
 
       submitBtn.disabled = true;
-      submitBtn.textContent = 'Sending to Google Sheet...';
+      submitBtn.textContent = 'Submitting...';
 
       try {
         const res = await submitInquiryToGoogleSheet(payload);
