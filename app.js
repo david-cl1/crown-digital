@@ -4,7 +4,7 @@ const GOOGLE_SHEET_ID = '1n-vU42P1nfyeXUO-XG2Y4JSfrjv4qALVbu8E1Cejs-0';
 const STORAGE_KEY_WEBHOOK = 'crown_digital_apps_script_url';
 
 // Default endpoint placeholder — paste your deployed Google Apps Script Web App URL here or via the UI settings panel
-const DEFAULT_WEBHOOK_URL = '';
+const DEFAULT_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbzOTrnjpGoJIplol3Dj90JYhjRCOq5N0lUkjC3fXKMz_cys1FB36E4YNAG1cf-U0pjV/exec';
 
 const BENCHMARK_DATA = {
   b2b: {
