@@ -1,10 +1,6 @@
-// Crown Digital Interactive Logic & Google Sheet Submission Handler
+// Crown Digital Interactive Logic
 
-const GOOGLE_SHEET_ID = '1n-vU42P1nfyeXUO-XG2Y4JSfrjv4qALVbu8E1Cejs-0';
-const STORAGE_KEY_WEBHOOK = 'crown_digital_apps_script_url';
-
-// Default endpoint placeholder — paste your deployed Google Apps Script Web App URL here or via the UI settings panel
-const DEFAULT_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbzOTrnjpGoJIplol3Dj90JYhjRCOq5N0lUkjC3fXKMz_cys1FB36E4YNAG1cf-U0pjV/exec';
+const API_ENDPOINT = '/api/submit-inquiry';
 
 const BENCHMARK_DATA = {
   b2b: {
@@ -48,30 +44,9 @@ const PRICING_TABLE = {
   }
 };
 
-const APPS_SCRIPT_SNIPPET = `function doPost(e) {
-  var sheet = SpreadsheetApp.openById("${GOOGLE_SHEET_ID}").getSheets()[0];
-  if (sheet.getLastRow() === 0) {
-    sheet.appendRow(["Timestamp", "Full Name", "Work Email", "Company / Website", "Package Tier", "Currency", "Project Brief"]);
-  }
-  var data = JSON.parse(e.postData.contents);
-  sheet.appendRow([
-    new Date(),
-    data.fullName || "",
-    data.workEmail || "",
-    data.companyWebsite || "",
-    data.packageTier || "",
-    data.currency || "USD",
-    data.projectBrief || ""
-  ]);
-  return ContentService
-    .createTextOutput(JSON.stringify({ status: "success" }))
-    .setMimeType(ContentService.MimeType.JSON);
-}`;
-
 let activeCurrency = 'USD';
 
 document.addEventListener('DOMContentLoaded', () => {
-  // Set current year in footer
   const yearEl = document.getElementById('footer-year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
@@ -81,7 +56,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initPortfolioFilter();
   initPackageSelectors();
   initModal();
-  initSheetConfig();
   initForms();
 });
 
@@ -204,94 +178,18 @@ function initModal() {
   }
 }
 
-function getWebhookUrl() {
-  return localStorage.getItem(STORAGE_KEY_WEBHOOK) || DEFAULT_WEBHOOK_URL;
-}
-
-function updateSheetStatusIndicator() {
-  const dot = document.getElementById('sheet-status-dot');
-  if (!dot) return;
-  if (getWebhookUrl()) {
-    dot.classList.remove('bg-amber-400');
-    dot.classList.add('bg-emerald-500');
-  } else {
-    dot.classList.remove('bg-emerald-500');
-    dot.classList.add('bg-amber-400');
-  }
-}
-
-function initSheetConfig() {
-  const toggleBtn = document.getElementById('toggle-sheet-config');
-  const panel = document.getElementById('sheet-config-panel');
-  const arrow = document.getElementById('sheet-config-arrow');
-  const urlInput = document.getElementById('apps-script-url');
-  const saveBtn = document.getElementById('save-script-url');
-  const copyBtn = document.getElementById('copy-apps-script');
-
-  if (urlInput) urlInput.value = getWebhookUrl();
-  updateSheetStatusIndicator();
-
-  if (toggleBtn && panel) {
-    toggleBtn.addEventListener('click', () => {
-      const isHidden = panel.classList.toggle('hidden');
-      if (arrow) arrow.textContent = isHidden ? '+ Configure' : '− Hide';
-    });
-  }
-
-  if (saveBtn && urlInput) {
-    saveBtn.addEventListener('click', () => {
-      const val = urlInput.value.trim();
-      if (val) {
-        localStorage.setItem(STORAGE_KEY_WEBHOOK, val);
-      } else {
-        localStorage.removeItem(STORAGE_KEY_WEBHOOK);
-      }
-      updateSheetStatusIndicator();
-      saveBtn.textContent = 'Saved!';
-      setTimeout(() => {
-        saveBtn.textContent = 'Save URL';
-      }, 1800);
-    });
-  }
-
-  if (copyBtn) {
-    copyBtn.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(APPS_SCRIPT_SNIPPET);
-        copyBtn.textContent = 'Copied to Clipboard!';
-        setTimeout(() => {
-          copyBtn.textContent = 'Copy Script Snippet';
-        }, 2000);
-      } catch {
-        alert('Could not access clipboard. Open google-apps-script.gs to copy the script.');
-      }
-    });
-  }
-}
-
-async function submitInquiryToGoogleSheet(payload) {
-  const webhookUrl = getWebhookUrl();
-  if (!webhookUrl) {
-    return {
-      ok: true,
-      simulated: true,
-      message:
-        'Inquiry prepared! Add your Google Apps Script Web App URL in "Google Sheet Connection Settings" below to append rows live into Crown Digital - Client Inquiries.'
-    };
-  }
-
-  await fetch(webhookUrl, {
+async function sendInquiry(payload) {
+  const response = await fetch(API_ENDPOINT, {
     method: 'POST',
-    mode: 'no-cors',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload)
   });
 
-  return {
-    ok: true,
-    simulated: false,
-    message: 'Thank you! Your project inquiry has been submitted directly to our project directory!.'
-  };
+  if (!response.ok) {
+    throw new Error('Request failed');
+  }
+
+  return response.json();
 }
 
 function initForms() {
@@ -315,19 +213,17 @@ function initForms() {
       };
 
       submitBtn.disabled = true;
-      submitBtn.textContent = 'Submitting...';
+      submitBtn.textContent = 'Sending Request...';
 
       try {
-        const res = await submitInquiryToGoogleSheet(payload);
-        feedback.className = res.simulated
-          ? 'p-4 rounded-xl text-sm font-medium bg-amber-50 text-amber-900 border border-amber-200'
-          : 'p-4 rounded-xl text-sm font-medium bg-emerald-50 text-emerald-900 border border-emerald-200';
-        feedback.textContent = res.message;
+        await sendInquiry(payload);
+        feedback.className = 'p-4 rounded-xl text-sm font-medium bg-emerald-50 text-emerald-900 border border-emerald-200';
+        feedback.textContent = 'Thank you! Your proposal request has been received. Our team will get back to you within 1 business day.';
         feedback.classList.remove('hidden');
         inlineForm.reset();
-      } catch (err) {
+      } catch {
         feedback.className = 'p-4 rounded-xl text-sm font-medium bg-red-50 text-red-900 border border-red-200';
-        feedback.textContent = 'Submission error. Please verify your Google Apps Script Web App URL and try again.';
+        feedback.textContent = 'Something went wrong while sending your request. Please try again or email crowndigital77@proton.me.';
         feedback.classList.remove('hidden');
       } finally {
         submitBtn.disabled = false;
@@ -356,16 +252,14 @@ function initForms() {
       submitBtn.textContent = 'Submitting...';
 
       try {
-        const res = await submitInquiryToGoogleSheet(payload);
-        feedback.className = res.simulated
-          ? 'p-3 rounded-xl text-xs font-medium bg-amber-50 text-amber-900 border border-amber-200'
-          : 'p-3 rounded-xl text-xs font-medium bg-emerald-50 text-emerald-900 border border-emerald-200';
-        feedback.textContent = res.message;
+        await sendInquiry(payload);
+        feedback.className = 'p-3 rounded-xl text-xs font-medium bg-emerald-50 text-emerald-900 border border-emerald-200';
+        feedback.textContent = 'Thank you! Your inquiry has been received. We will reach out within 1 business day.';
         feedback.classList.remove('hidden');
         modalForm.reset();
       } catch {
         feedback.className = 'p-3 rounded-xl text-xs font-medium bg-red-50 text-red-900 border border-red-200';
-        feedback.textContent = 'Could not submit inquiry. Check your Google Sheet Web App URL.';
+        feedback.textContent = 'Unable to send right now. Please email crowndigital77@proton.me.';
         feedback.classList.remove('hidden');
       } finally {
         submitBtn.disabled = false;
